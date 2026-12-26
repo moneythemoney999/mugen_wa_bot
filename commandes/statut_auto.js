@@ -49,10 +49,10 @@ async function sauvegarder_config(chemin_fichier, nouvelles_config, nom_session)
 }
 
 async function charger_statuts_lu(chemin_fichier) {
-    if (await fs.access(chemin_fichier).then(() => true).catch(() => false)) {
-        try { return JSON.parse(await fs.readFile(chemin_fichier, 'utf-8')); } catch (e) { return []; }
-    }
-    return [];
+	if (await fs.access(chemin_fichier).then(() => true).catch(() => false)) {
+		try { return JSON.parse(await fs.readFile(chemin_fichier, 'utf-8')); } catch (e) { return []; }
+	}
+	return [];
 }
 
 async function sauvegarder_statuts_lu(chemin_fichier, objets, nom_session) {
@@ -80,7 +80,7 @@ export default {
 	nom: "statut_auto",
 	description: "Lecture de statut automatique.",
 	categorie: "Statuts",
-    infos: `Pour lire les statuts automatiquement c'est une commande flexible prenant plusieurs sous-commandes utilisables seulement par le bot lui même.
+	infos: `Pour lire les statuts automatiquement c'est une commande flexible prenant plusieurs sous-commandes utilisables seulement par le bot lui même.
 > Voilà les sous-commandes et ce qu'il font.
 ꧁\`.statut_auto activer\`   ꙰Pour activé la commande et qu'il lit les statuts.꧂
 ꧁\`.statut_auto desactiver\`   ꙰Lui il fait le contraire de \`statut_auto activer\`.꧂
@@ -324,10 +324,10 @@ export default {
 
 		//verification de la liste des statuts lus
 		const statuts_lu = await charger_statuts_lu(chemins.fichier_statuts_lu);
-		const status_recent = statuts_lu.filter(statut => (maintenant - statut.dateLecture) < delai_nettoyage);
+		const status_recent = statuts_lu.filter(statut => (maintenant - statut.date_lecture) < delai_nettoyage);
 
 		//si le statut n'etait pas dans la liste on continue sinon on l'ignore
-		if (!status_recent.some(statut => statut.id === identifiant_statut)) {
+		if (!status_recent.some(statut => statut.identifiant === identifiant_statut)) {
 			try {
 				await connexion.readMessages([message.key]);
 
@@ -348,7 +348,7 @@ export default {
 				}
 
 				//enregistrement du nouveau statut lu
-				status_recent.push({ id: identifiant_statut, dateLecture: maintenant });
+				status_recent.push({ identifiant: identifiant_statut, date_lecture: maintenant });
 				await sauvegarder_statuts_lu(chemins.fichier_statuts_lu, status_recent, nom_session);
 			} catch(e) {
 				console.error(`[(statut_auto), "${nom_session}"]: Erreur pendant le traitement du statut:`, e);

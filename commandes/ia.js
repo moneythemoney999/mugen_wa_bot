@@ -18,8 +18,8 @@ const delai_convention = 5 * 60 * 1000;
 const delai_purge_historique = 3 * 24 * 60 * 60 * 1000;
 
 //definition des modeles qu'on va utiliser
-const modeles_proprietaire = ["gemini-3.1-pro-preview", "gemini-3.8-flash", "gemini-2.5-pro", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite-preview"];
-const modeles_autres = ["gemini-3-flash-preview", "gemini-2.5-flash", "gemini-3.1-pro-preview-customtools", "gemini-2.5-flash-lite"];
+const modeles_proprietaire = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite-preview"];
+const modeles_autres = ["gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-2.5-flash", "gemini-3.1-pro-preview-customtools", "gemini-2.5-flash-lite"];
 
 //instruction qu'on envoi a gemini pour lui donner son rôle il doit être le plus (claire,nette et precis) que possible
 const chemin_instructions = path.join(process.cwd(), "stockage", "commandes", "ia.json");

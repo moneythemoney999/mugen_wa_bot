@@ -8,6 +8,9 @@ import { fileURLToPath, pathToFileURL } from 'url';
 import readline from 'readline';
 import util from 'util';
 import {traduire} from "./outils/langue.js";
+import { appliquer_correctif_proto_baileys } from "./commandes/sticker.js";
+
+appliquer_correctif_proto_baileys();
 
 
 //cache metadonnees
@@ -197,7 +200,7 @@ async function demarrer_bot(nom_session = "mugen") {
 		const { version } = await fetchLatestBaileysVersion();
 		// : creation du socket
 		const connexion = makeWASocket({
-			logger: pino({ level: 'silent' }),
+			//logger: pino({ level: 'silent' }),
 			version,
 			auth: etat,
 			browser: ["Ubuntu", "Chrome"],
@@ -270,6 +273,10 @@ async function demarrer_bot(nom_session = "mugen") {
 
 		connexion.ev.on("group-participants.update", async (donnees) => {
 			if (await distribuer_evenement("group-participants.update", donnees, connexion, nom_session) === 'ARRET') return;
+		});
+
+		connexion.ev.on("messages.update", async (donnees) => {
+			if (await distribuer_evenement("messages.update", donnees, connexion, nom_session) === 'ARRET') return;
 		});
 
 		connexion.ev.on("messages.upsert", async (donnees) => {
